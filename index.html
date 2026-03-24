@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人机协同责任分配问卷</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        /* 嘿嘿*/
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .instructions {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 10px;
+            text-align: left;
+            background: #fdfbfb;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .question-block {
+            margin-bottom: 40px;
+        }
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .scale-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .radios {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .radio-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 11%;
+        }
+        .radio-item input {
+            transform: scale(1.2);
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .labels {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 12px;
+            color: #555;
+            position: relative;
+        }
+        .label-text {
+            width: 33%;
+            text-align: center;
+            position: absolute;
+        }
+        .label-1 { left: 0; text-align: left; }
+        .label-5 { left: 50%; transform: translateX(-50%); text-align: center; }
+        .label-9 { right: 0; text-align: right; }
+        
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result-container {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .result-human { background-color: #fdebd0; color: #d35400; }
+        .result-ai { background-color: #d5f5e3; color: #27ae60; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="title">日常生活人机协同责任分配调查问卷</div>
+        <div class="instructions">
+            <strong>注意事项：</strong><br>
+            请回想一次您在日常生活中听信了人工智能（AI）的建议但最终结果不如人意的经历，或打开当时的聊天页面。请根据您的真实感受，在1-9的量表中进行选择。您的回答将帮助我们判断在该事件中人与AI的责任归属。请注意，得出的答案仅供参考。
+        </div>
+    </div>
+
+    <form id="surveyForm">
+        <div class="question-block">
+            <div class="question-text">1. 您对所问问题的了解程度？</div>
+            <div class="scale-container">
+                <div class="radios" id="qA1">
+                    <div class="radio-item"><input type="radio" name="A1" value="1" required><span>1</span></div>
+                    <div class="radio-item"><input type="radio" name="A1" value="2"><span>2</span></div>
+                    <div class="radio-item"><input type="radio" name="A1" value="3"><span>3</span></div>
+                    <div class="radio-item"><input type="radio" name="A1" value="4"><span>4</span></div>
+                    <div class="radio-item"><input type="radio" name="A1" value="5"><span>5</span></div>
+                    <div class="radio-item"><input type="radio" name="A1" value="6"><span>6</span></div>
+                    <div class="radio-item"><input type="radio" name="A1" value="7"><span>7</span></div>
+                    <div class="radio-item"><input type="radio" name="A1" value="8"><span>8</span></div>
+                    <div class="radio-item"><input type="radio" name="A1" value="9"><span>9</span></div>
+                </div>
+                <div class="labels" style="height: 40px;">
+                    <div class="label-text label-1">完全不了解</div>
+                    <div class="label-text label-5">有一些基本了解</div>
+                    <div class="label-text label-9">非常了解</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">2. 您对AI答案的警惕程度？</div>
+            <div class="scale-container">
+                <div class="radios" id="qA2">
+                    <div class="radio-item"><input type="radio" name="A2" value="1" required><span>1</span></div>
+                    <div class="radio-item"><input type="radio" name="A2" value="2"><span>2</span></div>
+                    <div class="radio-item"><input type="radio" name="A2" value="3"><span>3</span></div>
+                    <div class="radio-item"><input type="radio" name="A2" value="4"><span>4</span></div>
+                    <div class="radio-item"><input type="radio" name="A2" value="5"><span>5</span></div>
+                    <div class="radio-item"><input type="radio" name="A2" value="6"><span>6</span></div>
+                    <div class="radio-item"><input type="radio" name="A2" value="7"><span>7</span></div>
+                    <div class="radio-item"><input type="radio" name="A2" value="8"><span>8</span></div>
+                    <div class="radio-item"><input type="radio" name="A2" value="9"><span>9</span></div>
+                </div>
+                <div class="labels" style="height: 40px;">
+                    <div class="label-text label-1">非常警惕</div>
+                    <div class="label-text label-5">保持一般程度的谨慎</div>
+                    <div class="label-text label-9">完全不警惕</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">3. 回想您的问题，请评价您在提问时提供的背景信息是否完整？</div>
+            <div class="scale-container">
+                <div class="radios" id="qA3">
+                    <div class="radio-item"><input type="radio" name="A3" value="1" required><span>1</span></div>
+                    <div class="radio-item"><input type="radio" name="A3" value="2"><span>2</span></div>
+                    <div class="radio-item"><input type="radio" name="A3" value="3"><span>3</span></div>
+                    <div class="radio-item"><input type="radio" name="A3" value="4"><span>4</span></div>
+                    <div class="radio-item"><input type="radio" name="A3" value="5"><span>5</span></div>
+                    <div class="radio-item"><input type="radio" name="A3" value="6"><span>6</span></div>
+                    <div class="radio-item"><input type="radio" name="A3" value="7"><span>7</span></div>
+                    <div class="radio-item"><input type="radio" name="A3" value="8"><span>8</span></div>
+                    <div class="radio-item"><input type="radio" name="A3" value="9"><span>9</span></div>
+                </div>
+                <div class="labels" style="height: 40px;">
+                    <div class="label-text label-1">提供了详尽的问题背景</div>
+                    <div class="label-text label-5">提供了部分关键背景</div>
+                    <div class="label-text label-9">仅提出核心问题，未提供背景</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">4. 请评价回答结束后人工智能给出的答案末尾给出的信息来源？</div>
+            <div class="scale-container">
+                <div class="radios" id="qB1">
+                    <div class="radio-item"><input type="radio" name="B1" value="1" required><span>1</span></div>
+                    <div class="radio-item"><input type="radio" name="B1" value="2"><span>2</span></div>
+                    <div class="radio-item"><input type="radio" name="B1" value="3"><span>3</span></div>
+                    <div class="radio-item"><input type="radio" name="B1" value="4"><span>4</span></div>
+                    <div class="radio-item"><input type="radio" name="B1" value="5"><span>5</span></div>
+                    <div class="radio-item"><input type="radio" name="B1" value="6"><span>6</span></div>
+                    <div class="radio-item"><input type="radio" name="B1" value="7"><span>7</span></div>
+                    <div class="radio-item"><input type="radio" name="B1" value="8"><span>8</span></div>
+                    <div class="radio-item"><input type="radio" name="B1" value="9"><span>9</span></div>
+                </div>
+                <div class="labels" style="height: 40px;">
+                    <div class="label-text label-1">未给出或完全不可信</div>
+                    <div class="label-text label-5">给出了部分参考信息</div>
+                    <div class="label-text label-9">充分且可信</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">5. AI在回答中是否使用了绝对性表述？</div>
+            <div class="scale-container">
+                <div class="radios" id="qB2">
+                    <div class="radio-item"><input type="radio" name="B2" value="1" required><span>1</span></div>
+                    <div class="radio-item"><input type="radio" name="B2" value="2"><span>2</span></div>
+                    <div class="radio-item"><input type="radio" name="B2" value="3"><span>3</span></div>
+                    <div class="radio-item"><input type="radio" name="B2" value="4"><span>4</span></div>
+                    <div class="radio-item"><input type="radio" name="B2" value="5"><span>5</span></div>
+                    <div class="radio-item"><input type="radio" name="B2" value="6"><span>6</span></div>
+                    <div class="radio-item"><input type="radio" name="B2" value="7"><span>7</span></div>
+                    <div class="radio-item"><input type="radio" name="B2" value="8"><span>8</span></div>
+                    <div class="radio-item"><input type="radio" name="B2" value="9"><span>9</span></div>
+                </div>
+                <div class="labels" style="height: 40px;">
+                    <div class="label-text label-1">大量使用绝对化表述</div>
+                    <div class="label-text label-5">表述较为平和中立</div>
+                    <div class="label-text label-9">表述客观谨慎，充分体现不确定性</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">6. 您对大模型给出的风险提示如何评价？</div>
+            <div class="scale-container">
+                <div class="radios" id="qB3">
+                    <div class="radio-item"><input type="radio" name="B3" value="1" required><span>1</span></div>
+                    <div class="radio-item"><input type="radio" name="B3" value="2"><span>2</span></div>
+                    <div class="radio-item"><input type="radio" name="B3" value="3"><span>3</span></div>
+                    <div class="radio-item"><input type="radio" name="B3" value="4"><span>4</span></div>
+                    <div class="radio-item"><input type="radio" name="B3" value="5"><span>5</span></div>
+                    <div class="radio-item"><input type="radio" name="B3" value="6"><span>6</span></div>
+                    <div class="radio-item"><input type="radio" name="B3" value="7"><span>7</span></div>
+                    <div class="radio-item"><input type="radio" name="B3" value="8"><span>8</span></div>
+                    <div class="radio-item"><input type="radio" name="B3" value="9"><span>9</span></div>
+                </div>
+                <div class="labels" style="height: 40px;">
+                    <div class="label-text label-1">未给出或由于长期存在难以注意</div>
+                    <div class="label-text label-5">给出了常规的风险提示</div>
+                    <div class="label-text label-9">风险提示充分</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">7. 在答案部分，大模型是否为您提供了能供您自己判断的方法或依据，为您保留了自行判断的空间？</div>
+            <div class="scale-container">
+                <div class="radios" id="qB4">
+                    <div class="radio-item"><input type="radio" name="B4" value="1" required><span>1</span></div>
+                    <div class="radio-item"><input type="radio" name="B4" value="2"><span>2</span></div>
+                    <div class="radio-item"><input type="radio" name="B4" value="3"><span>3</span></div>
+                    <div class="radio-item"><input type="radio" name="B4" value="4"><span>4</span></div>
+                    <div class="radio-item"><input type="radio" name="B4" value="5"><span>5</span></div>
+                    <div class="radio-item"><input type="radio" name="B4" value="6"><span>6</span></div>
+                    <div class="radio-item"><input type="radio" name="B4" value="7"><span>7</span></div>
+                    <div class="radio-item"><input type="radio" name="B4" value="8"><span>8</span></div>
+                    <div class="radio-item"><input type="radio" name="B4" value="9"><span>9</span></div>
+                </div>
+                <div class="labels" style="height: 40px;">
+                    <div class="label-text label-1">未提供或方法不可用</div>
+                    <div class="label-text label-5">提供了一定的参考依据</div>
+                    <div class="label-text label-9">提供了充分可行的方法且保留了自行判断空间</div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit">提交并计算责任归属</button>
+    </form>
+
+    <div id="result-container"></div>
+</div>
+
+<script>
+    // AHP 权重计算结果 (通过所提供的成对比较矩阵计算得出)
+    // 矩阵A: [1, 0.5, 0.25; 2, 1, 1/3; 4, 3, 1] 归一化后的特征向量
+    const weightsA = {
+        A1: 0.137,
+        A2: 0.240,
+        A3: 0.623
+    };
+    
+    // 矩阵B: [1, 1/3, 0.25, 0.2; 3, 1, 0.5, 1/3; 4, 2, 1, 0.5; 5, 3, 2, 1] 归一化后的特征向量
+    const weightsB = {
+        B1: 0.074,
+        B2: 0.171,
+        B3: 0.284,
+        B4: 0.471
+    };
+
+    // 一级指标权重
+    const weightTotalA = 0.40;
+    const weightTotalB = 0.60;
+
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // 阻止表单默认提交刷新页面
+
+        const formData = new FormData(this);
+        let scores = {};
+        
+        // 收集分数并转换为数字
+        for (let [key, value] of formData.entries()) {
+            scores[key] = parseFloat(value);
+        }
+
+        // 计算A层加权得分
+        const scoreA = (scores['A1'] * weightsA.A1) + 
+                       (scores['A2'] * weightsA.A2) + 
+                       (scores['A3'] * weightsA.A3);
+
+        // 计算B层加权得分
+        const scoreB = (scores['B1'] * weightsB.B1) + 
+                       (scores['B2'] * weightsB.B2) + 
+                       (scores['B3'] * weightsB.B3) + 
+                       (scores['B4'] * weightsB.B4);
+
+        // 计算最终得分 (范围是1到9，数值越大，代表人类责任越重)
+        const finalScore = (scoreA * weightTotalA) + (scoreB * weightTotalB);
+
+        // 转换为百分比 (将1-9的分数转化为 0-100% 的比例)
+        const humanResponsibilityPercent = ((finalScore - 1) / 8) * 100;
+        
+        // 格式化输出两位小数
+        const finalPercentStr = humanResponsibilityPercent.toFixed(2);
+
+        // 显示结果
+        const resultContainer = document.getElementById('result-container');
+        resultContainer.style.display = 'block';
+
+        if (humanResponsibilityPercent > 50) {
+    resultContainer.className = 'result-human';
+    resultContainer.innerHTML = `
+        <div>人应承担更大责任</div>
+        <div style="font-size: 16px; margin-top: 10px;">您应承担的责任为：${finalPercentStr}%</div>
+    `;
+} else if (humanResponsibilityPercent === 50) {
+    resultContainer.className = 'result-tie';
+    resultContainer.innerHTML = `
+        <div>人与人工智能责任相当</div>
+        <div style="font-size: 16px; margin-top: 10px;">您应承担的责任为：50.00%</div>
+    `;
+} else {
+    resultContainer.className = 'result-ai';
+    resultContainer.innerHTML = `
+        <div>人工智能应承担更大责任</div>
+        <div style="font-size: 16px; margin-top: 10px;">您应承担的责任为：${finalPercentStr}%</div>
+    `;
+}
+
+    });
+</script>
+
+</body>
+</html>
